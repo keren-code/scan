@@ -1,0 +1,239 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.lote-container {
+    position: relative;
+    height: 100%;
+}
+
+.lote-card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 350px; /* Altura fija para todos los lotes */
+    border: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.lote-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.lote-header {
+    background-color: #3498db;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.lote-body {
+    padding: 15px;
+    text-align: center;
+    background-color: white;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lote-footer {
+    padding: 15px;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+.btn-vender {
+    width: 100%;
+    padding: 10px;
+    font-weight: bold;
+    background-color: #2ecc71;
+    border: none;
+    transition: all 0.3s;
+}
+
+.btn-vender:hover {
+    background-color: #27ae60;
+}
+
+/* Etiquetas laterales */
+.lote-status {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    padding: 10px 5px;
+    font-weight: bold;
+    z-index: 10;
+    border-radius: 0 5px 5px 0;
+}
+
+.lote-status.left {
+    left: 0;
+    background-color: #e74c3c;
+    color: white;
+}
+
+.lote-status.right {
+    right: 0;
+    background-color: #2ecc71;
+    color: white;
+}
+
+/* Contenido cuando está ocupado */
+.lote-contenido {
+    padding: 15px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo-publicado {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    border: 1px solid #ddd;
+    padding: 5px;
+    background: white;
+    margin: 0 auto;
+}
+
+.logo-publicado:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.empresa-info {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.descripcion-empresa {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-top: 5px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    line-height: 1.4em;
+    max-height: 4.2em; /* 3 líneas (1.4em x 3) */
+    text-align: justify;
+}
+
+.descripcion-empresa:after {
+    content: "...";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: white;
+    padding-left: 5px;
+}
+
+/* Estilos para el área de subida de logo */
+.upload-area {
+    border: 2px dashed #3498db;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-area:hover {
+    background-color: #e3f2fd;
+    border-color: #2980b9;
+}
+
+.upload-area i {
+    font-size: 2.5rem;
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+.upload-area p {
+    margin: 0;
+    color: #7f8c8d;
+}
+
+#logo-upload {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.logo-preview {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#preview-image {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 5px;
+}
+
+#no-image-text {
+    color: #95a5a6;
+    font-style: italic;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .lote-card {
+        height: 300px;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .lote-status {
+        font-size: 0.8rem;
+        padding: 8px 3px;
+    }
+}
+
+@media (max-width: 576px) {
+    .lote-card {
+        height: 280px;
+    }
+}

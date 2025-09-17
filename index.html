@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Lotes Digitales</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center my-4">Lotes Digitales para Anuncios</h1>
+        <p class="text-center mb-4">Seleccione un lote disponible para publicar su anuncio</p>
+        
+        <div class="row g-4" id="lotes-container">
+            <!-- Los 10 lotes se generarán dinámicamente con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Modal de Edición -->
+    <div class="modal fade" id="edicionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Publicar en Lote <span id="lote-numero"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edicionForm">
+                        <input type="hidden" id="lote-id">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="nombre-empresa" class="form-label">Nombre de la Empresa</label>
+                                    <input type="text" class="form-control" id="nombre-empresa" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="url-empresa" class="form-label">URL de su Sitio Web</label>
+                                    <input type="url" class="form-control" id="url-empresa" required placeholder="https://ejemplo.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="descripcion" class="form-label">Descripción Corta</label>
+                                    <textarea class="form-control" id="descripcion" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="logo-upload-container">
+                                    <label class="form-label">Logo (150x150 px)</label>
+                                    <div class="upload-area" id="upload-area">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Arrastra tu imagen aquí o haz clic para seleccionar</p>
+                                        <input type="file" id="logo-upload" accept="image/*">
+                                    </div>
+                                    <div class="logo-preview mt-3" id="logo-preview">
+                                        <img id="preview-image" src="" alt="Vista previa del logo" style="display: none;">
+                                        <p id="no-image-text">No se ha seleccionado imagen</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="guardar-cambios">Publicar Anuncio</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
